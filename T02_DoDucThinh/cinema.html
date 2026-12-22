@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineLens · Gợi ý phim</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#acacba;--mint:#73edbd;--red:#ff614e;--edge:#ffffff16}
+body{margin:0;background:radial-gradient(ellipse 70% 520px at 20% 0,#341d25,transparent),#0e0e13;color:#faf8f7;font:15px/1.45 "Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(93%,1550px);margin:auto}
+header{background:#100f14ed;border-bottom:1px solid var(--edge)}
+nav,.line,.tools,.brand,button,a,.row{display:flex;align-items:center;gap:10px}
+nav{height:74px}nav .brand{margin-right:auto;font-size:26px;font-weight:800;letter-spacing:-1.4px;gap:8px}
+.brand i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--red);box-shadow:0 0 24px #ff604530}
+i:after{content:"";border:8px solid transparent;border-left:13px solid #160e11;transform:translateX(6px)}
+a,button{cursor:pointer;text-decoration:none;color:inherit;font:inherit;font-weight:600;background:none;border:none;padding:0}
+button,#fav{padding:10px 17px;border-radius:24px;justify-content:center}
+button:hover,#fav:hover,#fav.active{background:#ffffff14}
+.primary{background:var(--red);color:#1b0908}.primary:hover{background:#ff8976}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none}
+main{padding:34px 0 20px}h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(23px,2vw,32px);letter-spacing:-.8px;line-height:1.25}
+p,small,footer{color:var(--muted)}p{margin-top:6px}.line{justify-content:space-between}
+.tools button,.close{background:#ffffff0d;border:1px solid var(--edge);width:37px;height:37px;padding:0;font-size:24px}
+.tools button:hover{background:#ffffff22}button:disabled{opacity:.32;cursor:default}
+.rail,.library{display:grid;gap:16px;margin-top:20px}
+.rail{grid-auto-flow:column;grid-auto-columns:calc((100% - 112px)/8);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.library{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));row-gap:28px}
+article{min-width:0;scroll-snap-align:start}
+.art{overflow:hidden;position:relative;border-radius:11px;aspect-ratio:2/3;background:linear-gradient(150deg,hsl(var(--h) 43% 43%),#161321 90%);display:grid;place-items:center;isolation:isolate}
+.art img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:transform .3s}
+article:hover img{transform:scale(1.045)}
+.art strong{font:italic bold 19px/1.14 Georgia;text-align:center;padding:6%;overflow-wrap:anywhere}
+.art:before{content:'';position:absolute;width:140%;aspect-ratio:1;border:15px double #ffffff13;border-radius:50%;top:30%;z-index:-1}
+article b,.film b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+article b{margin-top:9px;-webkit-line-clamp:1}
+article small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px}
+.match .art{outline:2px solid var(--mint);outline-offset:-2px}
+.tag{position:absolute;bottom:8px;left:8px;padding:3px 9px;border-radius:6px;background:var(--mint);color:#08261e;font-weight:700;font-size:12px}
+.compare{margin:35px 0 18px;border-top:1px solid var(--edge);padding-top:26px}
+.columns,.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tabs{display:none}
+section{border-radius:15px;background:#19191f;border:1px solid var(--edge);overflow:hidden}
+.head{padding:16px;background:linear-gradient(125deg,#ffffff06,transparent)}
+h3{font-size:18px;letter-spacing:-.35px}
+.head small{display:block;margin-top:3px}
+.count{font-size:13px;font-weight:650;color:var(--mint);white-space:nowrap}
+.row{padding:10px 12px;border-top:1px solid var(--edge);gap:10px;min-height:84px}
+.rank{color:#aaa8b8;font-size:17px;min-width:20px;text-align:center;font-weight:700}
+.row .art{width:42px;flex:none;border-radius:5px}.row strong{font-size:9px}
+.film{min-width:0}.film b{font-size:14px}.film small{font-size:12px}
+.hit{background:#14332e;box-shadow:inset 3px 0 var(--mint)}
+.hit .rank,.hit em,.legend{color:var(--mint)}em{font-style:normal;font-weight:700}
+.stats{display:flex;justify-content:space-between;margin-top:13px;font-size:12px;color:#babac5;gap:3px}
+.stats b{display:block;color:white;font-size:15px;font-variant-numeric:tabular-nums}
+footer{font-size:12px;padding:20px 0 36px}
+dialog{width:min(92%,390px);background:#1d1b23;border:1px solid #ffffff24;border-radius:20px;color:white;padding:26px}
+dialog::backdrop{background:#06060bba;backdrop-filter:blur(6px)}
+input{display:block;width:100%;padding:13px;background:#111116;border:1px solid #ffffff40;border-radius:9px;margin:9px 0 18px;font-size:18px}
+form .primary{width:100%}label{display:block;margin-top:20px}
+.back{color:var(--red);margin-bottom:16px;width:fit-content}
+@media(max-width:1200px){.rail{grid-auto-columns:calc((100% - 80px)/6)}.columns{gap:8px}.head,.row{padding:10px}.row{gap:6px}h3{font-size:16px}}
+@media(max-width:1020px){.columns{display:block}.tabs{display:grid;gap:4px;margin-bottom:10px}.tabs button{border-radius:9px;background:#22222b;padding:10px 2px;font-size:13px}.tabs [aria-pressed=true]{background:var(--red);color:#170c09}section:not(.selected){display:none}.rail{grid-auto-columns:calc((100% - 48px)/4)}.stats{justify-content:start;gap:28px}.head{padding:16px}.row{gap:14px}.film b{font-size:16px}}
+@media(max-width:620px){nav{height:62px;gap:3px}nav .brand{font-size:20px;gap:4px}.brand i{width:25px;height:25px}#fav,nav button{padding:9px;font-size:13px;gap:4px}.rail{grid-auto-columns:40%;gap:12px}.tools{gap:4px}.tools button{width:30px;height:30px}main{padding-top:24px}p{font-size:13px}.tabs button{font-size:12px}.library{grid-template-columns:1fr 1fr}.compare{margin-top:25px}#login svg{display:none}}
+</style></head>
+<body><header><nav class="wrap"><a class="brand" href="#"><i></i>CineLens</a>
+<a id="fav" href="#yeu-thich"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg>Yêu thích</a>
+<button class="primary" id="login"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2"/></svg><span>Đăng nhập</span></button></nav></header>
+<main class="wrap" id="page">Đang tải phim…</main>
+<footer class="wrap">CineLens &nbsp; · &nbsp; MovieLens 100K &nbsp; · &nbsp; Seed 42 &nbsp; · &nbsp; Đỗ Đức Thịnh – T02 &nbsp; · &nbsp; Poster từ MetaHub</footer>
+<dialog id="modal"><form><div class="line"><h2>Đăng nhập</h2><button class="close" type="button" aria-label="Đóng">×</button></div>
+<label for="uid">Mã gốc MovieLens từ 1 đến 943</label><input id="uid" required inputmode="numeric" pattern="[0-9]{1,3}" placeholder="Ví dụ 341" autofocus>
+<button class="primary">Xem hồ sơ</button><p role="alert"></p></form></dialog>
+<script>
+const $=s=>document.querySelector(s), page=$('#page'), modal=$('dialog'), uid=$('#uid')
+const methods=[['cf','Gốc','BPR-MF · g = 1'],['fixed','Trộn cố định','g = 0,75'],['count','Số đếm','τ = 5'],['gate','Cổng sigmoid','Tự điều chỉnh theo từng phim']]
+let data,active=0,request=0
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const nameOf=m=>esc(m.title.replace(/\s*\(\d{4}\)$/,'').replace(/^(.+), (The|A|An)$/,'$2 $1'))
+const year=m=>m.title.match(/\((\d{4})\)$/)?.[1]||''
+function art(m,tag=''){
+ return `<div class="art" style="--h:${(m.item_id*83)%360}"><strong aria-hidden="true">${nameOf(m)}</strong>${m.imdb?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://images.metahub.space/poster/small/tt${m.imdb}/img" onerror="this.remove()">`:''}${tag}</div>`
+}
+function card(m,n=0){
+ return `<article title="${esc(m.title)}" class="${n?'match':''}">${art(m,n?`<span class="tag">✓ ${n}/4 phương pháp</span>`:'')}<b>${nameOf(m)}</b><small>${[year(m),...m.genres].filter(Boolean).join(' · ')}</small></article>`
+}
+const pct=x=>(x*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%'
+const discount=r=>1/Math.log2(r+1)
+function column([key,label,desc],idx){
+ const list=data.rankings[key], test=new Set(data.targets.map(m=>m.item_id))
+ const hits=list.filter(m=>test.has(m.item_id))
+ const ideal=list.slice(0,test.size).reduce((s,m)=>s+discount(m.rank),0)
+ const ndcg=hits.reduce((s,m)=>s+discount(m.rank),0)/ideal
+ return `<section class="${idx===active?'selected':''}"><div class="head"><div class="line"><h3>${label}</h3><span class="count">Trúng ${hits.length}/10</span></div><small>${desc}</small>
+ <div class="stats"><span>Recall@10<b>${pct(hits.length/test.size)}</b></span><span>Precision@10<b>${pct(hits.length/10)}</b></span><span>NDCG@10<b>${ndcg.toFixed(3).replace('.',',')}</b></span></div></div>
+ ${list.map(m=>{
+ const hit=test.has(m.item_id)
+ return `<div class="row ${hit?'hit':''}" title="${esc(m.title)} · ${m.cf_pct}% CF · ${m.proto_pct}% thể loại"><span class="rank">${m.rank}</span>${art(m)}<div class="film"><b>${nameOf(m)}</b><small>${year(m)} · Điểm ${m.score.toFixed(3).replace('.',',')} ${hit?'<em>✓ Trúng</em>':''}</small></div></div>`
+ }).join('')}</section>`
+}
+function render(){
+ if(!data)return
+ window.onresize=null;const fav=location.hash==='#yeu-thich'
+ $('#fav').classList.toggle('active',fav)
+ const who='User'+data.original_id
+ window.scrollTo(0,0)
+ if(fav){
+ page.innerHTML=`<a class="back" href="#">← Về trang chủ</a><h1>Phim yêu thích của ${who}</h1><p>${data.history_samples.length} phim được chấm 4 hoặc 5 sao trong tập train.</p><div class="library">${data.history_samples.map(m=>card(m)).join('')}</div>`
+ return
+ }
+ const count=m=>methods.filter(([k])=>data.rankings[k].some(x=>x.item_id===m.item_id)).length
+ const movies=[...data.targets].sort((a,b)=>count(b)-count(a))
+ page.innerHTML=`<div class="line"><h1>Phim trong tập test của ${who}</h1><div class="tools"><button aria-label="Phim trước">‹</button><button aria-label="Phim sau">›</button></div></div>
+ <p>${movies.length} phim được chấm 4 hoặc 5 sao, giữ riêng để kiểm tra. Phim nào xuất hiện trong nhiều danh sách Top 10 hơn sẽ hiện trước.</p>
+ <div class="rail">${movies.map(m=>card(m,count(m))).join('')}</div>
+ <div class="compare"><h2>Top 10 gợi ý cho ${who}</h2><p><span class="legend">✓ Trúng</span> khi phim nằm trong danh sách test phía trên. Điểm dưới tên phim dùng để xếp hạng.</p></div>
+ <div class="tabs">${methods.map(([,name],i)=>`<button aria-pressed="${active===i}">${name}</button>`).join('')}</div>
+ <div class="columns">${methods.map(column).join('')}</div>`
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{
+ active=i
+ document.querySelectorAll('.tabs button').forEach((t,j)=>t.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('selected',i===j))
+ })
+ const rail=$('.rail'), [prev,next]=document.querySelectorAll('.tools button')
+ const update=()=>{prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
+ prev.onclick=()=>rail.scrollBy({left:-rail.clientWidth,behavior:'smooth'})
+ next.onclick=()=>rail.scrollBy({left:rail.clientWidth,behavior:'smooth'})
+ rail.onscroll=update;window.onresize=()=>{if(rail.isConnected)update()};update()
+}
+async function load(id,login,parameter='original_id'){
+ const seq=++request
+ try{
+ const r=await fetch('/api/profile?'+new URLSearchParams({[parameter]:id}))
+ if(seq!==request)return
+ if(r.status===404 && modal.open){
+   $('[role=alert]').textContent='Tài khoản User'+id+' không khả dụng. Người dùng này có dưới 5 phim được chấm 4 hoặc 5 sao.'
+   uid.select()
+   return
+ }
+ if(!r.ok)throw Error()
+ const profile=await r.json()
+ if(seq!==request)return
+ data=profile
+ if(login){
+ sessionStorage.setItem('cineOriginalUser',profile.original_id)
+ sessionStorage.removeItem('cineUser')
+ $('#login span').textContent='User'+profile.original_id
+ $('#login').title='Đổi tài khoản'
+ modal.close()
+ }
+ render()
+ }catch(e){
+ if(seq!==request)return
+ if(modal.open)$('[role=alert]').textContent='Chưa tải được hồ sơ. Hãy thử lại.'
+ else page.innerHTML='Chưa tải được phim. <button onclick="location.reload()">Thử lại</button>'
+ }
+}
+$('#login').onclick=()=>{
+ $('#modal h2').textContent=sessionStorage.cineOriginalUser?'Đổi tài khoản':'Đăng nhập'
+ uid.value='';$('[role=alert]').textContent='';modal.showModal()
+}
+$('.close').onclick=()=>modal.close()
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(+uid.value<1 || +uid.value>943){$('[role=alert]').textContent='Hãy nhập mã từ 1 đến 943.';return}
+ load(+uid.value,true)
+}
+window.onhashchange=render
+if(sessionStorage.cineUser){
+ load(sessionStorage.cineUser,true,'user_id')
+}else{
+ load(sessionStorage.cineOriginalUser||42,!!sessionStorage.cineOriginalUser)
+}
+</script></body></html>

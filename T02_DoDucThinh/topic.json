@@ -1,0 +1,74 @@
+{
+  "code": "T02",
+  "title": "Học một cổng nhỏ để chọn giữa vector sản phẩm và prototype",
+  "level": "Trung bình",
+  "folder": "T02_DoDucThinh",
+  "students": [
+    {
+      "name": "Đỗ Đức Thịnh",
+      "id": "10123307",
+      "code": "T02",
+      "role": "SV1"
+    }
+  ],
+  "datasets": [
+    "ml-100k"
+  ],
+  "base_runs": [
+    {
+      "model": "BPRMF",
+      "seeds": [
+        42,
+        0,
+        1
+      ],
+      "tag": "base",
+      "command": "python main.py --model BPRMF --seeds 42 0 1 --tag base"
+    }
+  ],
+  "steps": [
+    "python -m tools.data.prepare",
+    "python main.py --model BPRMF --seeds 42 0 1 --tag base",
+    "python -m tools.experiments.run_T02"
+  ],
+  "results": [
+    "T02_validation.csv",
+    "T02_test.csv",
+    "T02_gate_distribution.csv",
+    "T02_params.csv"
+  ],
+  "todo": [
+    {
+      "file": "models/T02_gate.py",
+      "name": "gate_features",
+      "owner": "SV1"
+    },
+    {
+      "file": "models/T02_gate.py",
+      "name": "standardize",
+      "owner": "SV1"
+    },
+    {
+      "file": "models/T02_gate.py",
+      "name": "SigmoidGate",
+      "owner": "SV1"
+    },
+    {
+      "file": "models/T02_gate.py",
+      "name": "count_rule",
+      "owner": "SV1"
+    },
+    {
+      "file": "models/T02_gate.py",
+      "name": "train_gate",
+      "owner": "SV1"
+    }
+  ],
+  "contract_tests": [
+    "test_tc1_only_gate_parameters_change",
+    "test_tc2_constant_gate_reproduces_fixed_mix",
+    "test_tc2b_features_and_count_rule",
+    "test_tc3_results_and_gate_distribution_two_seeds"
+  ],
+  "core_version": "1.4 (2026-10-16): 3 seed 42, 0, 1 cho mọi đề tài; dừng sớm 1000/10/10"
+}

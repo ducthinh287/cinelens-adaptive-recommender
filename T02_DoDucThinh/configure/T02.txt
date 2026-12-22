@@ -1,0 +1,16 @@
+# T02 – cấu hình thí nghiệm (phương án 1 SV: BPR-MF nền, 2 seed, 1 cấu hình cổng)
+dataset = ml-100k
+top_K = [10, 20]
+tiebreak_seed = 12345
+test_batch_size = 1024
+# Số luồng lấy mẫu âm song song (khi đề tài học thêm bằng BPR, ví dụ học cổng)
+num_worker = 4
+seeds = [42, 0, 1]
+base_tag = base
+# Cổng: học bằng BPR trên train, tối đa 30 epoch; 1 cấu hình phạt L2 (mở rộng: thử tối đa 3 mức)
+gate_epochs = 30
+gate_lr = 0.01
+gate_l2 = 0.0
+# Đối chứng: trộn cố định và quy tắc số đếm, mỗi họ 3 ứng viên
+fixed_g = [0.25, 0.5, 0.75]
+taus = [2, 5, 10]

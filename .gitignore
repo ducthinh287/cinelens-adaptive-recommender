@@ -1,0 +1,20 @@
+/*
+!/.gitignore
+!/README.md
+!/CHAY_WEB_DEMO.bat
+!/BAO_CAO_T02_CINELENS_HIEU_CHINH.docx
+!/Bảo vệ Đồ án 3 – T02 – Đỗ Đức Thịnh.pptx
+!/T02_DoDucThinh/
+.venv/
+.env*
+*.key
+*.pem
+~$*
+/T02_DoDucThinh/report/*
+!/T02_DoDucThinh/report/.gitkeep
+/T02_DoDucThinh/results/*
+!/T02_DoDucThinh/results/.gitkeep
+!/T02_DoDucThinh/results/T02_*.csv
+!/T02_DoDucThinh/results/ml-1m/
+/T02_DoDucThinh/results/ml-1m/*
+!/T02_DoDucThinh/results/ml-1m/T02_*.csv
